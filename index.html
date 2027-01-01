@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ANT / QR ? �����O�g���̃A��</title>
+<meta name="description" content="�����O�g���̃A������QR�R�[�h����閳���̃u���E�U�Q�[���B���b�����c���H"><meta property="og:title" content="ANT / QR"><meta property="og:description" content="�����O�g���̃A�� �~ QR�R�[�h�B���b�����c���H"><meta property="og:type" content="website"><meta property="og:url" content="https://ikkame-san.github.io/ant-qr/"><meta name="twitter:card" content="summary">
+<style>
+.result{margin:12px 0 8px;padding:13px 8px;background:#15171b;border:1px solid #5d4147;border-radius:12px}.result[hidden]{display:none}.result-label{display:block;color:#a9adb7;font-size:12px}.result-number{font-size:48px;line-height:1.15;font-weight:850;color:#ff727d;font-variant-numeric:tabular-nums}.result-unit{font-size:17px;color:#f1f2f5;margin-left:5px}.share{width:100%;margin-top:8px;background:#111317;border-color:#626775}.share[hidden]{display:none}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#151619;color:#f1f2f5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}body{padding:14px 12px 24px}main{max-width:760px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:23px;letter-spacing:.07em;margin:0;font-weight:850}h1 span{color:#ff6670}header small{color:#a0a4ad;font-size:11px}.actions{display:flex;gap:6px}button{font:inherit;font-weight:700;border:1px solid #454854;color:#fff;background:#272a31;border-radius:8px;cursor:pointer;touch-action:manipulation;padding:10px 14px}button:hover{background:#373b45}button:active,.held{background:#555b69;transform:translateY(1px)}.stats{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;margin-bottom:10px}.stat{min-width:0;background:#202229;border:1px solid #343741;padding:9px 12px;border-radius:10px}.stat label{display:block;font-size:11px;color:#a9adb7;margin-bottom:3px}.stat strong{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.1}.stat .unit{font-size:12px;color:#a9adb7}.meter{height:5px;background:#41444d;border-radius:9px;margin-top:5px;overflow:hidden}.meter i{display:block;height:100%;background:#54d5a5;width:0%;transition:width .1s}.board{position:relative;width:min(100%, 64vh);margin:auto;aspect-ratio:1;background:#e9ebee;border-radius:8px;overflow:hidden;box-shadow:0 7px 38px #0005;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pixelated}.overlay{position:absolute;inset:0;background:#171a20b8;display:flex;align-items:center;justify-content:center;padding:20px}.overlay[hidden]{display:none}.dialog{width:min(330px,100%);background:#202229ed;border:1px solid #676b73;box-shadow:0 12px 50px #0005;border-radius:17px;text-align:center;padding:22px 19px}.dialog h2{font-size:28px;letter-spacing:.03em;margin:0 0 8px}.dialog p{font-size:13px;color:#d1d3dc;line-height:1.7;margin:8px 0 15px}.primary{background:#e74b55;border-color:#e74b55;width:100%;font-size:16px;padding:13px}.primary:hover{background:#fe626c}.lower{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}.legend{color:#a8abb5;font-size:12px;line-height:1.8}.legend b{color:#fff}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;background:#ed4b55;margin-right:5px}.dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,45px);gap:5px;flex:none}.dpad button{font-size:21px;padding:0;user-select:none;touch-action:none}.dpad button:nth-child(1){grid-column:2}.dpad button:nth-child(2){grid-column:1}.hint{text-align:center;color:#858a96;font-size:11px;margin:9px 0 0}#state{color:#6de1b2;font-size:13px;font-weight:700;white-space:nowrap}.small{font-size:12px;padding:8px 10px}.danger{color:#ff747d!important}@media(max-width:550px){body{padding:9px 8px 14px}h1{font-size:19px}header small{display:none}.board{width:100%}.stat{padding:8px}.stat strong{font-size:17px}.stat label{font-size:10px}.lower{gap:10px;justify-content:space-between}.legend{font-size:11px}.dpad{grid-template-columns:repeat(3,55px);grid-template-rows:repeat(2,48px)}.hint{font-size:10px}}@media(min-width:551px) and (max-height:750px){.board{width:min(100%,61vh)}.lower{margin-top:8px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>ANT<span>/</span>QR</h1><small>�����O�g���̃A�� �~ QR�R�[�h</small></div><div class="actions"><button id="pause" class="small">�ꎞ��~</button><button id="restart" class="small">���Z�b�g</button></div></header>
+<div class="stats"><div class="stat"><label>��������</label><strong id="time">0.0</strong> <span class="unit">�b</span></div><div class="stat"><label>�A��</label><strong id="ants">0</strong> <span class="unit">�C</span></div><div class="stat"><label>���R�[�h�� / �������</label><strong id="errors">0</strong><span class="unit"> / 14</span> <span id="state">�ǎ��</span><div class="meter"><i id="fill"></i></div></div></div>
+<div class="board"><canvas id="game" aria-label="�Q�[���t�B�[���h"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="headline">ANT / QR</h2><div class="result" id="result" hidden><span class="result-label">��������</span><span class="result-number" id="resultTime">0.0</span><span class="result-unit">�b</span></div><p id="message">�A�����n�C�E�F�C��L�΂��Ĕ����Ă���BQR�R�[�h�𓮂����A�����𔽓]���ēǂݎ����Ԃ���낤�B</p><button class="primary" id="start">�Q�[���J�n</button><button class="share" id="share" hidden>?? �Ɍ��ʂ����L</button></div></div></div>
+<div class="lower"><div class="legend"><div><b>WASD / ���</b>�@QR���ړ�</div><div><b>�N���b�N / �h���b�O�E�^�b�`</b>�@�Ԙg�����Ȃ����Ĕ��]</div><div><span class="dot"></span>�A���͔��ŉE�܁A���ō���</div></div><div class="dpad" aria-label="�ړ��{�^��"><button data-dir="up" aria-label="��">��</button><button data-dir="left" aria-label="��">��</button><button data-dir="down" aria-label="��">��</button><button data-dir="right" aria-label="�E">��</button></div></div>
+<p class="hint">QR Version 2 �E ������ H �E 25�~25 �}�X �E �n�C�X�R�A <span id="best">0.0</span> �b</p>
+</main>
+<script id="engine">
+const N=25, F=71, LO=12, HI=58, DX=[0,1,0,-1], DY=[-1,0,1,0];
+const raw=[
+'1111111011011110001111111',
+'1000001000011111001000001',
+'1011101001100111001011101',
+'1011101011101111101011101',
+'1011101000100100001011101',
+'1000001001001010001000001',
+'1111111010101010101111111',
+'0000000001110111000000000',
+'0010111010000010110001001',
+'1101110000000101100000000',
+'0011001010100000011110111',
+'0110010100001100111111011',
+'0010011100101001111010010',
+'0001000110000011110001010',
+'1001011001011111111000111',
+'0111000111100010100000000',
+'1111101110110011111111101',
+'0000000010000100100011010',
+'1111111000011010101011011',
+'1000001010000011100010001',
+'1011101011010010111111100',
+'1011101001011100010000010',
+'1011101010111010101111101',
+'1000001000011001001110010',
+'1111111001100011000011111'
+];
+const original=raw.flatMap(r=>Array.from(r,Number));
+const idx=(x,y)=>y*N+x, cellKey=(x,y)=>x+','+y;
+const reservations=(x,y)=>(x<=8&&y<=8)||(x>=N-8&&y<=8)||(x<=8&&y>=N-8)||x===6||y===6||(Math.abs(x-18)<=2&&Math.abs(y-18)<=2);
+const pos1=Array.from({length:15},(_,i)=>i<6?[8,i]:i<8?[8,i+1]:i===8?[7,8]:[14-i,8]);
+const pos2=Array.from({length:15},(_,i)=>i<8?[N-1-i,8]:[8,N-15+i]);
+const formatWord=d=>{let rem=d;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>9)*0x537);return ((d<<10)|rem)^0x5412};
+const pop=n=>{let c=0;while(n){n&=n-1;c++}return c};
+const formatRead=q=>{const read=ps=>ps.reduce((v,[x,y],i)=>v|(q[idx(x,y)]<<i),0),a=read(pos1),b=read(pos2);let dist=16,val=-1;for(let d=0;d<32;d++){const w=formatWord(d),e=Math.min(pop(w^a),pop(w^b));if(e<dist){dist=e;val=d}}return dist<=3&&val>>3===2?val&7:-1};
+const mask=(m,x,y)=>[ (x+y)%2===0,y%2===0,x%3===0,(x+y)%3===0,(Math.floor(y/2)+Math.floor(x/3))%2===0,(x*y)%2+(x*y)%3===0,((x*y)%2+(x*y)%3)%2===0,((x+y)%2+(x*y)%3)%2===0][m];
+const positions=[];for(let r=N-1;r>=1;r-=2){if(r===6)r=5;let up=((r+1)&2)===0;for(let v=0;v<N;v++){let y=up?N-1-v:v;for(let j=0;j<2;j++){let x=r-j;if(!reservations(x,y))positions.push([x,y])}}}
+function words(q,m){const a=new Uint8Array(44);for(let i=0;i<352;i++){const [x,y]=positions[i];a[i>>3]|=(q[idx(x,y)]^Number(mask(m,x,y)))<<(7-i%8)}return a}
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let i=0,v=1;i<255;i++){EXP[i]=v;LOG[v]=i;v<<=1;if(v&256)v^=285}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0,div=(a,b)=>a?EXP[LOG[a]+255-LOG[b]]:0;
+function synd(a){return Array.from({length:28},(_,j)=>a.reduce((v,b)=>mul(v,EXP[j])^b,0))}
+function rsCorrect(input){
+ const a=Uint8Array.from(input),s=synd(a);if(s.every(v=>!v))return a;
+ let C=[1],B=[1],L=0,b=1,m=1;
+ for(let n=0;n<28;n++){let d=s[n];for(let i=1;i<=L;i++)d^=mul(C[i]||0,s[n-i]);if(!d){m++;continue}
+ const T=C.slice(),k=div(d,b);while(C.length<B.length+m)C.push(0);for(let i=0;i<B.length;i++)C[i+m]^=mul(k,B[i]);if(2*L<=n){L=n+1-L;B=T;b=d;m=1}else m++}
+ if(L>14||L===0)return null;
+ const loc=[];for(let i=0;i<a.length;i++){let j=a.length-1-i,z=EXP[(255-j)%255],v=0;for(let k=C.length-1;k>=0;k--)v=mul(v,z)^C[k];if(v===0)loc.push(i)}
+ if(loc.length!==L)return null;
+ const mat=Array.from({length:L},(_,r)=>[...loc.map(i=>EXP[((a.length-1-i)*r)%255]),s[r]]);
+ for(let c=0;c<L;c++){let r=c;while(r<L&&!mat[r][c])r++;if(r===L)return null;[mat[c],mat[r]]=[mat[r],mat[c]];let v=mat[c][c];for(let k=c;k<=L;k++)mat[c][k]=div(mat[c][k],v);
+ for(let j=0;j<L;j++)if(j!==c){v=mat[j][c];for(let k=c;k<=L;k++)mat[j][k]^=mul(v,mat[c][k])}}
+ for(let i=0;i<L;i++)a[loc[i]]^=mat[i][L];
+ return synd(a).every(v=>!v)?a:null;
+}
+function payload(a){let p=0;const read=n=>{let v=0;while(n--){v=v*2+((a[p>>3]>>(7-p%8))&1);p++}return v};if(read(4)!==4)return null;const len=read(8);if(len>14)return null;let t='';for(let i=0;i<len;i++)t+=String.fromCharCode(read(8));return t}
+const baseMask=formatRead(original),baseWords=words(original,baseMask);
+function assess(q){const current=words(q,baseMask);let errors=0;for(let i=0;i<44;i++)if(current[i]!==baseWords[i])errors++;
+ // The ideal grid is already located by the game. Reject severely broken finder patterns as well.
+ for(const [ox,oy] of [[0,0],[N-7,0],[0,N-7]]){let d=0;for(let y=0;y<7;y++)for(let x=0;x<7;x++)d+=q[idx(ox+x,oy+y)]!==original[idx(ox+x,oy+y)];if(d>=16)return{errors,ok:false,reason:'�ʒu���o�p�^�[���̑���'};}
+ const m=formatRead(q);if(m<0)return{errors,ok:false,reason:'�`�����̔j��'};
+ const fixed=rsCorrect(words(q,m));return{errors,ok:!!fixed&&payload(fixed)==='ANT SURVIVE',reason:'�������̌��E�𒴂���'};
+}
+function highway(){let x=0,y=0,d=0,black=new Set();for(let i=0;i<13000;i++){let k=cellKey(x,y);if(black.has(k)){black.delete(k);d=(d+3)%4}else{black.add(k);d=(d+1)%4}x+=DX[d];y+=DY[d]}
+ const cells=[];for(let sy=y-22;sy<=y+22;sy++)for(let sx=x-22;sx<=x+22;sx++)if(black.has(cellKey(sx,sy)))cells.push([sx-x,sy-y]);return{cells,d}}
+const seed=highway();
+function rot(x,y,r){for(let i=0;i<r;i++)[x,y]=[-y,x];return[x,y]}
+</script>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let grid,qr,px,py,ants,elapsed,spawned,nextSpawn,phase='ready',last=0,dirty=true,reading,best=0,held=new Map(),nextMove=0,spawnCounter=0;
+try{best=Number(localStorage.getItem('antqr-best'))||0}catch(e){}
+$('best').textContent=best.toFixed(1);
+const inQR=(x,y)=>x>=px&&x<px+N&&y>=py&&y<py+N;
+function get(x,y){return inQR(x,y)?qr[idx(x-px,y-py)]:Number(grid.has(cellKey(x,y)))}
+function flip(x,y){if(inQR(x,y)){const i=idx(x-px,y-py);qr[i]^=1;dirty=true}else{const k=cellKey(x,y);if(grid.has(k))grid.delete(k);else grid.add(k)}}
+function addAnt(initial=false){
+ // At phase 13000 the highway moves (-2,+2) per 104 steps. Rotate the genuine track toward the arena.
+ let r=spawnCounter++%4;
+ const starts=[[64,7],[64,64],[7,64],[7,7]];
+ const [sx,sy]=starts[r], [vx,vy]=rot(-1,1,r);
+ let off=initial?0:Math.round((Math.random()-.5)*24);
+ const x=sx+Math.round(off/2)*vy+Math.floor(Math.random()*4)*vx,y=sy-Math.round(off/2)*vx+Math.floor(Math.random()*4)*vy;
+ for(const [u,v] of seed.cells){const [a,b]=rot(u,v,r),xx=x+a,yy=y+b;if(xx<LO||xx>HI||yy<LO||yy>HI)grid.add(cellKey(xx,yy))}
+ ants.push({x,y,d:(seed.d+r)%4,acc:0,life:0,r});spawned++;
+}
+function reset(){grid=new Set();qr=Uint8Array.from(original);px=py=(F-N)>>1;ants=[];elapsed=0;spawned=0;spawnCounter=0;nextSpawn=10;dirty=true;reading=assess(qr);held.clear();strokes.clear();nextMove=0;for(let i=0;i<4;i++)addAnt(true);render();stats()}
+function stats(){$('time').textContent=elapsed.toFixed(1);$('ants').textContent=ants.length;$('errors').textContent=reading.errors;$('state').textContent=reading.ok?'�ǎ��':'�ǎ�s��';$('state').classList.toggle('danger',!reading.ok||reading.errors>=11);$('fill').style.width=Math.min(100,reading.errors/14*100)+'%';$('fill').style.background=reading.errors>=11?'#ff6570':reading.errors>=7?'#ffb95e':'#54d5a5'}
+function resize(){const dpr=Math.min(3,window.devicePixelRatio||1),size=Math.round(canvas.getBoundingClientRect().width*dpr);if(size>0){canvas.width=canvas.height=size;render()}}
+function render(){if(!grid||!canvas.width)return;const s=canvas.width/F;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#eef0f2';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const tile=(x,y,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x*s),Math.round(y*s),Math.round((x+1)*s)-Math.round(x*s),Math.round((y+1)*s)-Math.round(y*s))};
+ for(const k of grid){const [x,y]=k.split(',').map(Number);if(x>=0&&x<F&&y>=0&&y<F)tile(x,y,'#22252b')}
+ // fine field grid
+ ctx.strokeStyle='#a8aeb71c';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<F;i++){const p=Math.round(i*s)+.5;ctx.moveTo(p,0);ctx.lineTo(p,canvas.height);ctx.moveTo(0,p);ctx.lineTo(canvas.width,p)}ctx.stroke();
+ // QR is carried with the player, including its damage.
+ ctx.fillStyle='#fff';ctx.fillRect((px-.25)*s,(py-.25)*s,(N+.5)*s,(N+.5)*s);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)tile(px+x,py+y,qr[idx(x,y)]?'#080a0d':'#fff');
+ ctx.strokeStyle='#448bc9';ctx.lineWidth=Math.max(1,s*.16);ctx.strokeRect(px*s,py*s,N*s,N*s);
+ ctx.strokeStyle='#df3045';ctx.lineWidth=Math.max(1,s*.17);ctx.strokeRect(LO*s,LO*s,(HI-LO+1)*s,(HI-LO+1)*s);
+ // ants, heads show direction
+ for(const a of ants){const x=(a.x+.5)*s,y=(a.y+.5)*s;ctx.save();ctx.translate(x,y);ctx.rotate(a.d*Math.PI/2);ctx.strokeStyle='#7c1523';ctx.lineWidth=Math.max(.6,s*.12);ctx.beginPath();for(let j=-1;j<=1;j++){ctx.moveTo(-s*.1,j*s*.19);ctx.lineTo(-s*.52,j*s*.22-s*.08);ctx.moveTo(s*.1,j*s*.19);ctx.lineTo(s*.52,j*s*.22-s*.08)}ctx.stroke();ctx.fillStyle='#e52c43';ctx.beginPath();ctx.ellipse(0,s*.08,s*.26,s*.35,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff7080';ctx.beginPath();ctx.arc(0,-s*.27,s*.2,0,Math.PI*2);ctx.fill();ctx.restore()}
+}
+function move(dir){if(phase!=='play')return;const [dx,dy]={up:[0,-1],left:[-1,0],down:[0,1],right:[1,0]}[dir];px=Math.max(LO,Math.min(HI-N+1,px+dx));py=Math.max(LO,Math.min(HI-N+1,py+dy))}
+function press(id,dir){if(phase!=='play')return;if(!held.has(id)){held.set(id,dir);move(dir);nextMove=performance.now()+140}}
+function release(id){held.delete(id)}
+function antStep(a){const b=get(a.x,a.y);flip(a.x,a.y);a.d=(a.d+(b?3:1))%4;a.x+=DX[a.d];a.y+=DY[a.d]}
+function show(title,msg,button){$('share').hidden=phase!=='over';$('result').hidden=phase!=='over';$('resultTime').textContent=elapsed.toFixed(1);$('headline').textContent=title;$('message').textContent=msg;$('start').textContent=button;$('overlay').hidden=false}
+function check(){if(!dirty)return true;dirty=false;reading=assess(qr);if(!reading.ok){phase='over';held.clear();best=Math.max(best,elapsed);try{localStorage.setItem('antqr-best',best)}catch(e){}$('best').textContent=best.toFixed(1);show('GAME OVER',reading.reason+'�B','������x');stats();render();return false}return true}
+function tick(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(phase==='play'){elapsed+=dt;if(held.size&&now>=nextMove){move([...held.values()].at(-1));nextMove=now+85}
+ if(elapsed>=nextSpawn){if(ants.length<16)addAnt();nextSpawn=elapsed+Math.max(4,10-elapsed/35)}
+ outer:for(const a of ants){a.life+=dt;const rate=inQR(a.x,a.y)?5.2+Math.min(7,elapsed/52):190+Math.min(105,elapsed*.95);a.acc+=dt*rate;let steps=0;while(a.acc>=1&&steps++<30){a.acc--;antStep(a);if(dirty&&!check())break outer;if(inQR(a.x,a.y)){a.acc=Math.min(a.acc,.9);break}}}
+ ants=ants.filter(a=>a.x>-45&&a.x<F+45&&a.y>-45&&a.y<F+45&&a.life<180);
+ if(ants.length<3&&elapsed>5&&phase==='play')addAnt();
+ check();stats();render()}requestAnimationFrame(tick)}
+function begin(){if(phase==='paused'){phase='play'}else{reset();phase='play'}last=performance.now();$('overlay').hidden=true;$('pause').textContent='�ꎞ��~'}
+function pause(){if(phase==='play'){phase='paused';held.clear();$('pause').textContent='�ĊJ';show('PAUSE','�x�e���B���ł��ĊJ�ł��܂��B','�ĊJ')}else if(phase==='paused')begin()}
+$('share').onclick=()=>{if(phase!=='over')return;const url='https://ikkame-san.github.io/ant-qr/';const text='ANT / QR�� '+elapsed.toFixed(1)+' �b�����c�����I\n�����O�g���̃A������QR�R�[�h����낤�B #ANTQR';const intent=new URL('https://twitter.com/intent/tweet');intent.searchParams.set('text',text);intent.searchParams.set('url',url);window.open(intent.href,'_blank','noopener,noreferrer')};$('start').onclick=begin;$('pause').onclick=pause;$('restart').onclick=()=>{phase='ready';begin()};
+const keymap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowleft:'left',arrowdown:'down',arrowright:'right'};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(keymap[k]){e.preventDefault();if(!e.repeat)press(k,keymap[k])}else if(k==='escape'||k==='p'){if(!e.repeat)pause()}});
+addEventListener('keyup',e=>release(e.key.toLowerCase()));
+addEventListener('blur',()=>{held.clear();if(phase==='play')pause()});
+for(const b of document.querySelectorAll('[data-dir]')){const end=e=>{release('p'+e.pointerId);b.classList.remove('held')};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('held');press('p'+e.pointerId,b.dataset.dir)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,end)}
+const strokes=new Map();
+function pointerCell(e){const r=canvas.getBoundingClientRect();return [Math.max(-F,Math.min(2*F,Math.floor((e.clientX-r.left)/r.width*F))),Math.max(-F,Math.min(2*F,Math.floor((e.clientY-r.top)/r.height*F)))]}
+function paintLine(stroke,x1,y1){let [x,y]=stroke.last,dx=Math.abs(x1-x),dy=-Math.abs(y1-y),sx=x<x1?1:-1,sy=y<y1?1:-1,err=dx+dy;
+ let changed=false;
+ while(true){if(x>=LO&&x<=HI&&y>=LO&&y<=HI){const k=cellKey(x,y);if(!stroke.visited.has(k)){stroke.visited.add(k);flip(x,y);changed=true}}
+ if(x===x1&&y===y1)break;const e2=2*err;if(e2>=dy){err+=dy;x+=sx}if(e2<=dx){err+=dx;y+=sy}}
+ stroke.last=[x1,y1];if(changed){check();stats();render()}
+}
+canvas.addEventListener('pointerdown',e=>{if(phase!=='play'||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();canvas.setPointerCapture(e.pointerId);const pos=pointerCell(e),stroke={last:pos,visited:new Set()};strokes.set(e.pointerId,stroke);paintLine(stroke,...pos)});
+canvas.addEventListener('pointermove',e=>{const stroke=strokes.get(e.pointerId);if(!stroke||phase!=='play')return;e.preventDefault();const events=e.getCoalescedEvents?.()||[];for(const ev of events){if(phase!=='play')break;paintLine(stroke,...pointerCell(ev))}if(phase==='play')paintLine(stroke,...pointerCell(e))});
+canvas.addEventListener('pointerup',e=>{const stroke=strokes.get(e.pointerId);if(stroke&&phase==='play')paintLine(stroke,...pointerCell(e));strokes.delete(e.pointerId)});
+for(const ev of ['pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>strokes.delete(e.pointerId));
+new ResizeObserver(resize).observe(canvas);reset();resize();requestAnimationFrame(tick);
+</script></body></html>
